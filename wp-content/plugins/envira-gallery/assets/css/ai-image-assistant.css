@@ -1,0 +1,1187 @@
+/*
+ * Envira AI Image Assistant — admin styles.
+ *
+ * Design-system layer first (reusable building blocks: tokens, icon, toggle,
+ * progress bar, modal shell, tag pill, buttons). Surface-specific styles
+ * (settings tab, gallery editor, modals) build on top.
+ */
+
+/* ─── Tokens ──────────────────────────────────────────────────────────── */
+
+.envira-ia {
+	--ia-green: #16a34a;
+	--ia-green-dark: #15803d;
+	--ia-green-soft: #d1fae5;
+	--ia-amber: #d97706;
+	--ia-amber-soft: #fef3c7;
+	--ia-red: #dc2626;
+	--ia-red-soft: #fee2e2;
+	--ia-ink: #111827;
+	--ia-ink-muted: #4b5563;
+	--ia-ink-faint: #9ca3af;
+	--ia-line: #e5e7eb;
+	--ia-line-strong: #d1d5db;
+	--ia-bg: #ffffff;
+	--ia-bg-soft: #f9fafb;
+	--ia-radius: 10px;
+	--ia-radius-sm: 6px;
+	--ia-shadow: 0 10px 30px rgba(17, 24, 39, 0.12);
+}
+
+/* ─── Sparkle / AI icon ───────────────────────────────────────────────── */
+
+.envira-ia-sparkle {
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	vertical-align: -3px;
+	background: currentColor;
+	-webkit-mask:
+		url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2l2.39 5.61L20 10l-5.61 2.39L12 18l-2.39-5.61L4 10l5.61-2.39L12 2zm6 11l1.2 2.8L22 17l-2.8 1.2L18 21l-1.2-2.8L14 17l2.8-1.2L18 13zM5 14l.9 2.1L8 17l-2.1.9L5 20l-.9-2.1L2 17l2.1-.9L5 14z'/></svg>")
+		center / contain no-repeat;
+	mask:
+		url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2l2.39 5.61L20 10l-5.61 2.39L12 18l-2.39-5.61L4 10l5.61-2.39L12 2zm6 11l1.2 2.8L22 17l-2.8 1.2L18 21l-1.2-2.8L14 17l2.8-1.2L18 13zM5 14l.9 2.1L8 17l-2.1.9L5 20l-.9-2.1L2 17l2.1-.9L5 14z'/></svg>")
+		center / contain no-repeat;
+}
+.envira-ia-sparkle--lg {
+	width: 24px;
+	height: 24px;
+	vertical-align: -6px;
+}
+
+/* ─── Buttons ─────────────────────────────────────────────────────────── */
+
+.envira-ia-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 16px;
+	border-radius: var(--ia-radius-sm);
+	border: 1px solid transparent;
+	background: var(--ia-bg-soft);
+	color: var(--ia-ink);
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.2;
+	cursor: pointer;
+	text-decoration: none;
+}
+.envira-ia-btn:hover {
+	background: var(--ia-line);
+}
+.envira-ia-btn[disabled] {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+.envira-ia-btn--primary {
+	background: var(--ia-green);
+	color: #fff;
+}
+.envira-ia-btn--primary:hover,
+.envira-ia-btn--primary:focus {
+	background: var(--ia-green-dark);
+	color: #fff;
+	border-radius: var(--ia-radius-sm);
+	box-shadow: none;
+}
+
+.envira-ia-btn--ghost {
+	background: transparent;
+	border-color: var(--ia-line-strong);
+}
+
+.envira-ia-btn--danger {
+	background: var(--ia-red);
+	color: #fff;
+}
+.envira-ia-btn--danger:hover,
+.envira-ia-btn--danger:focus {
+	background: #b91c1c;
+	color: #fff;
+	border-radius: var(--ia-radius-sm);
+	box-shadow: none;
+}
+
+.envira-ia-btn--small {
+	padding: 4px 10px;
+	font-size: 12px;
+}
+.envira-ia-btn--icon {
+	padding: 6px;
+	background: transparent;
+	color: var(--ia-ink-muted);
+}
+.envira-ia-btn--icon:hover,
+.envira-ia-btn--icon:focus {
+	color: var(--ia-ink);
+	border-radius: var(--ia-radius-sm);
+	box-shadow: none;
+}
+/* Slightly larger close (×) and settings (⚙) icon buttons in the modal header,
+   covering both the single-image modal (icons in .envira-ia-modal-actions) and
+   the bulk modal (close button placed directly in .envira-ia-modal-head). */
+.envira-ia-modal-head .envira-ia-btn--icon {
+	padding: 8px;
+	font-size: 18px;
+	line-height: 1;
+}
+
+/* ─── Toggle switch ───────────────────────────────────────────────────── */
+
+/*
+ * WP 7.0 introduced higher-specificity defaults for form controls in admin;
+ * scope every rule under the .envira-ia parent and use !important on the
+ * background to survive `.form-table input` and similar broad selectors.
+ */
+.envira-ia .envira-ia-toggle {
+	position: relative;
+	display: inline-block;
+	width: 44px;
+	height: 24px;
+	vertical-align: middle;
+	flex-shrink: 0;
+}
+.envira-ia .envira-ia-toggle input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+	margin: 0;
+	padding: 0;
+}
+.envira-ia .envira-ia-toggle-slider {
+	position: absolute;
+	inset: 0;
+	background: #94a3b8 !important;
+	border-radius: 999px;
+	transition: background 0.2s ease;
+	cursor: pointer;
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+.envira-ia .envira-ia-toggle-slider::before {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 18px;
+	height: 18px;
+	background: #fff;
+	border-radius: 50%;
+	transition: transform 0.2s ease;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+.envira-ia .envira-ia-toggle input:checked + .envira-ia-toggle-slider {
+	background: var(--ia-green) !important;
+	box-shadow: none;
+}
+.envira-ia .envira-ia-toggle input:checked + .envira-ia-toggle-slider::before {
+	transform: translateX(20px);
+}
+.envira-ia .envira-ia-toggle input:focus-visible + .envira-ia-toggle-slider {
+	outline: 2px solid var(--ia-green);
+	outline-offset: 2px;
+}
+
+/* ─── Progress bar (3 color states) ───────────────────────────────────── */
+
+.envira-ia-bar {
+	background: var(--ia-line);
+	border-radius: 4px;
+	height: 8px;
+	overflow: hidden;
+}
+.envira-ia-bar-fill {
+	height: 100%;
+	width: 0%;
+	background: var(--ia-green);
+	transition: width 0.3s ease;
+}
+.envira-ia-bar[data-state="ok"] .envira-ia-bar-fill {
+	background: var(--ia-green);
+}
+.envira-ia-bar[data-state="low"] .envira-ia-bar-fill {
+	background: var(--ia-amber);
+}
+.envira-ia-bar[data-state="exhausted"] .envira-ia-bar-fill {
+	background: var(--ia-red);
+	width: 100%;
+}
+.envira-ia-bar[data-state="unlimited"] .envira-ia-bar-fill {
+	width: 100%;
+	background: linear-gradient(90deg, #ffd86b, #ff7849, #6c5ce7);
+}
+
+/* ─── Tag pill ────────────────────────────────────────────────────────── */
+
+.envira-ia-pill {
+	display: inline-block;
+	padding: 4px 10px;
+	margin: 2px;
+	background: var(--ia-bg-soft);
+	border: 1px solid var(--ia-line);
+	border-radius: 999px;
+	font-size: 12px;
+	color: var(--ia-ink);
+}
+
+/* ─── Modal shell ─────────────────────────────────────────────────────── */
+
+.envira-ia-modal-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(17, 24, 39, 0.55);
+	z-index: 100000;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+}
+.envira-ia-modal-overlay.is-open {
+	display: flex;
+}
+.envira-ia-modal {
+	background: var(--ia-bg);
+	width: 100%;
+	max-width: 520px;
+	max-height: 90vh;
+	overflow: auto;
+	border-radius: 12px;
+	box-shadow: var(--ia-shadow);
+	display: flex;
+	flex-direction: column;
+}
+.envira-ia-modal--wide {
+	max-width: 620px;
+}
+
+.envira-ia-modal-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	padding: 18px 20px 8px;
+}
+.envira-ia-modal-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--ia-ink);
+}
+.envira-ia-modal-title .envira-ia-sparkle {
+	color: var(--ia-green);
+}
+.envira-ia-modal-subtitle {
+	color: var(--ia-ink-muted);
+	font-size: 13px;
+	padding: 0 20px 12px;
+}
+.envira-ia-modal-actions {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.envira-ia-modal-body {
+	padding: 8px 20px 16px;
+}
+
+.envira-ia-modal-foot {
+	padding: 12px 20px 18px;
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	border-top: 1px solid var(--ia-line);
+	margin-top: 8px;
+}
+
+/* ─── Spinner (single-image generating state) ────────────────────────── */
+
+.envira-ia-spinner {
+	display: inline-block;
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	border: 3px solid var(--ia-line);
+	border-top-color: var(--ia-green);
+	animation: envira-ia-spin 0.9s linear infinite;
+}
+@keyframes envira-ia-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* ─── Field cards (used in single-image results state) ───────────────── */
+
+.envira-ia-field {
+	border: 1px solid var(--ia-line);
+	border-radius: var(--ia-radius-sm);
+	padding: 12px 14px;
+	margin-bottom: 10px;
+	background: var(--ia-bg);
+}
+.envira-ia-field-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 8px;
+}
+.envira-ia-field-label {
+	font-weight: 600;
+	font-size: 13px;
+	color: var(--ia-ink);
+}
+.envira-ia-field-content {
+	font-size: 13px;
+	color: var(--ia-ink);
+	line-height: 1.5;
+}
+.envira-ia-field-content[contenteditable="true"] {
+	background: var(--ia-bg-soft);
+	border: 1px solid var(--ia-line);
+	border-radius: var(--ia-radius-sm);
+	padding: 8px 10px;
+	outline: none;
+}
+.envira-ia-field-content[contenteditable="true"]:focus {
+	border-color: var(--ia-green);
+}
+.envira-ia-field-actions {
+	display: flex;
+	gap: 6px;
+}
+
+.envira-ia-field--error {
+	background: var(--ia-red-soft);
+	border-color: var(--ia-red);
+}
+.envira-ia-field--error .envira-ia-field-content {
+	color: var(--ia-red);
+}
+
+/* Toggle-reject visual: muted content, strike-through label. */
+.envira-ia-field.is-rejected {
+	opacity: 0.55;
+}
+.envira-ia-field.is-rejected .envira-ia-field-content {
+	text-decoration: line-through;
+}
+
+/* Loading shimmer while regenerating a single field. */
+.envira-ia-field-content.is-loading {
+	background: linear-gradient(
+		90deg,
+		var(--ia-bg-soft) 0%,
+		var(--ia-line) 50%,
+		var(--ia-bg-soft) 100%
+	);
+	background-size: 200% 100%;
+	animation: envira-ia-shimmer 1.2s infinite linear;
+	min-height: 32px;
+	border-radius: 4px;
+	color: transparent;
+}
+@keyframes envira-ia-shimmer {
+	0% {
+		background-position: 200% 0;
+	}
+	100% {
+		background-position: -200% 0;
+	}
+}
+
+/* Attachment-edit inline regenerate button — slot next to native inputs. */
+.envira-ia-attachment-regen {
+	vertical-align: middle;
+}
+.attachment-details .setting label .envira-ia-attachment-regen {
+	margin-left: 6px;
+}
+
+/* ─── Credit Usage widget (settings + General tab) ────────────────────── */
+
+.envira-ia-credit-widget {
+	max-width: 560px;
+	padding: 16px 18px;
+	border-radius: var(--ia-radius);
+	border: 1px solid var(--ia-line);
+	background: var(--ia-bg);
+	box-sizing: border-box;
+}
+/* Avoid being clipped by WP form-table cell padding on the General tab. */
+.form-table td .envira-ia-credit-widget {
+	margin: 8px 0;
+}
+.envira-ia-credit-widget[data-state="low"] {
+	background: var(--ia-amber-soft);
+	border-color: var(--ia-amber);
+}
+.envira-ia-credit-widget[data-state="exhausted"] {
+	background: var(--ia-red-soft);
+	border-color: var(--ia-red);
+}
+.envira-ia-credit-widget-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 8px;
+	font-size: 13px;
+	color: var(--ia-ink);
+}
+.envira-ia-credit-widget-head strong {
+	font-weight: 600;
+}
+.envira-ia-credit-widget-note {
+	font-size: 12px;
+	color: var(--ia-ink-muted);
+	margin: 8px 0 0;
+}
+.envira-ia-credit-widget-cta {
+	display: flex;
+	gap: 8px;
+	margin-top: 10px;
+}
+
+/* ─── Settings tab layout ─────────────────────────────────────────────── */
+
+/*
+ * Higher-specificity selectors guard against WP 7.0's admin form resets
+ * (heavier h4 margins, broader .description colors, etc.).
+ */
+#envira-image-assistant-settings.envira-ia {
+	max-width: 760px;
+	padding-right: 16px;
+}
+#envira-image-assistant-settings.envira-ia h2 {
+	font-size: 22px;
+	font-weight: 600;
+	margin: 0 0 4px;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+#envira-image-assistant-settings.envira-ia > p.description {
+	color: var(--ia-ink-muted);
+	font-size: 14px;
+	margin: 0 0 20px;
+	text-decoration: none;
+}
+
+#envira-image-assistant-settings.envira-ia .envira-ia-section {
+	margin: 28px 0 16px;
+}
+#envira-image-assistant-settings.envira-ia .envira-ia-section h4 {
+	font-size: 15px;
+	font-weight: 600;
+	margin: 0 0 14px;
+	padding-bottom: 8px;
+	color: var(--ia-ink);
+	border-bottom: 1px solid var(--ia-line);
+}
+#envira-image-assistant-settings.envira-ia .envira-ia-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 14px 0;
+	border-bottom: 1px solid var(--ia-line);
+}
+#envira-image-assistant-settings.envira-ia .envira-ia-row:last-child {
+	border-bottom: 0;
+}
+#envira-image-assistant-settings.envira-ia .envira-ia-row-text {
+	flex: 1;
+	font-size: 13px;
+	color: var(--ia-ink);
+}
+#envira-image-assistant-settings.envira-ia .envira-ia-row-text strong {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--ia-ink);
+}
+#envira-image-assistant-settings.envira-ia .envira-ia-row-text small {
+	display: block;
+	color: var(--ia-ink-muted);
+	font-size: 13px;
+	line-height: 1.4;
+	margin-top: 4px;
+}
+
+/*
+ * Inline notices (e.g. "Activate the Envira Tags addon…"). Force a flat text
+ * presentation so WP 7.0's admin styles don't render a colored sentence with
+ * embedded link defaults as an underlined affordance.
+ */
+#envira-image-assistant-settings.envira-ia p.description,
+#envira-image-assistant-settings.envira-ia .description {
+	text-decoration: none !important;
+	font-style: normal;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--ia-ink-muted);
+}
+
+/* Tone dropdown — ensure WP 7.0 select baseline matches our card padding. */
+#envira-image-assistant-settings.envira-ia select#envira-image-assistant-tone {
+	padding: 8px 12px;
+	border-radius: 6px;
+	border: 1px solid var(--ia-line-strong);
+	font-size: 13px;
+	background-color: #fff;
+}
+
+/* ─── Gallery editor: per-image sparkle overlay ───────────────────────── */
+
+/*
+ * Envira's existing image controls (verified empirically against the live
+ * gallery editor):
+ *   .envira-gallery-modify-image (edit pencil)  → top:5  left:5  (25×25)
+ *   .envira-gallery-remove-image (trash)        → top:5  left:35 (25×25)
+ *   .check (multi-select checkbox)              → top:5  right corner when active
+ *   .envira-active-item (status eye)            → top:120 left:5
+ *
+ * The trigger sits in the same top-row slot, immediately right of the trash,
+ * so it does NOT overlap the multi-select checkbox at the top-right corner.
+ * Color is intentionally purple to stand apart from Envira's green status
+ * affordances.
+ */
+#envira-gallery-output li {
+	position: relative;
+}
+.envira-ia-image-trigger {
+	position: absolute;
+	top: 5px;
+	left: 65px;
+	width: 26px;
+	height: 26px;
+	border-radius: 4px;
+	border: 0;
+	background: #8b5cf6;
+	color: #fff;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 5;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+	transition: background 0.15s ease;
+}
+.envira-ia-image-trigger:hover {
+	background: #7c3aed;
+}
+.envira-ia-image-trigger .envira-ia-sparkle {
+	width: 16px;
+	height: 16px;
+	vertical-align: 0;
+}
+
+/* ─── Bulk toolbar button — refreshed style ───────────────────────────── */
+
+.envira-ia-bulk {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 14px;
+	border: 1px solid var(--ia-line-strong);
+	background: #fff;
+	color: var(--ia-ink);
+	border-radius: 4px;
+	font-size: 13px;
+	cursor: pointer;
+}
+.envira-ia-bulk:hover {
+	border-color: var(--ia-green);
+	color: var(--ia-green);
+}
+.envira-ia-bulk .envira-ia-sparkle {
+	color: var(--ia-green);
+}
+/* Disabled until the script boots (and has checked for a running job), so a
+   click can't start a duplicate batch before we know one is already in flight. */
+.envira-ia-bulk:disabled {
+	opacity: 0.55;
+	cursor: default;
+}
+.envira-ia-bulk:disabled:hover {
+	border-color: var(--ia-line-strong);
+	color: var(--ia-ink);
+}
+/* Spinner shown on the trigger while a bulk job runs in the background.
+   Higher specificity so the green top wins over the inline spinner's purple. */
+.envira-ia-bulk .envira-ia-bulk-spinner {
+	border-top-color: var(--ia-green);
+}
+.envira-ia-bulk[data-busy] {
+	border-color: var(--ia-green);
+}
+
+/* Toolbar sits at the right edge of the "Currently in your Gallery" title row.
+   The .envira-intro <p> stays a full-width block so its bottom divider rule
+   still spans the whole width; the toolbar is absolutely positioned within
+   .envira-intro-row (our own wrapper — NOT an ancestor of the filter nav, so
+   it doesn't change that nav's offset parent). Applied at first paint, no JS,
+   no flash. */
+.envira-intro-row {
+	position: relative;
+}
+.envira-intro-row .envira-ia-toolbar {
+	position: absolute;
+	top: 0;
+	right: 0;
+	margin: 0;
+}
+
+/* ─── Toasts (kept from previous CSS) ─────────────────────────────────── */
+
+.envira-ia-toast {
+	position: fixed;
+	bottom: 24px;
+	right: 24px;
+	min-width: 260px;
+	max-width: 420px;
+	padding: 12px 16px;
+	border-radius: 6px;
+	background: var(--ia-ink);
+	color: #fff;
+	font-size: 13px;
+	line-height: 1.4;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+	opacity: 0;
+	transform: translateY(8px);
+	transition:
+		opacity 0.2s ease,
+		transform 0.2s ease;
+	/* Above the AI modal overlay (100000) AND the WordPress media/attachment
+	   modal (.media-modal is 160000) — the Edit Metadata modal opened from a
+	   gallery image is the WP media modal, so an out-of-credits toast must clear
+	   it or it's hidden behind the modal until it's closed. */
+	z-index: 1000000;
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+}
+.envira-ia-toast-msg {
+	flex: 1;
+}
+/* Close (×) shown only on persistent toasts (out-of-credits). Inherits the
+   toast's white text; the toast background already carries the colour. */
+.envira-ia-toast-close {
+	flex-shrink: 0;
+	margin: -2px -4px 0 0;
+	padding: 0 2px;
+	background: transparent;
+	border: 0;
+	color: inherit;
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+	opacity: 0.75;
+}
+.envira-ia-toast-close:hover {
+	opacity: 1;
+}
+.envira-ia-toast-visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+.envira-ia-toast-success {
+	background: var(--ia-green-dark);
+}
+.envira-ia-toast-error {
+	background: var(--ia-red);
+}
+
+/* ─── Tag-unavailable warning (Settings tab, when Tags addon inactive) ── */
+
+.envira-ia .envira-ia-warning {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	padding: 12px 14px;
+	margin: 0 0 16px;
+	border-radius: var(--ia-radius-sm);
+	background: var(--ia-amber-soft);
+	border: 1px solid var(--ia-amber);
+	color: #6e3a0a;
+}
+.envira-ia .envira-ia-warning .envira-ia-sparkle {
+	color: var(--ia-amber);
+	margin-top: 2px;
+	flex-shrink: 0;
+}
+.envira-ia .envira-ia-warning strong {
+	display: block;
+	font-size: 13px;
+}
+.envira-ia .envira-ia-warning p {
+	margin: 4px 0 0;
+	font-size: 13px;
+	line-height: 1.5;
+}
+.envira-ia .envira-ia-warning a {
+	color: var(--ia-green-dark);
+}
+
+/* ─── Env badge (visible only when ENVIRA_AI_IMAGE_ENV != live) ───────── */
+
+.envira-ia-env-badge {
+	display: inline-block;
+	margin-left: 10px;
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	vertical-align: 4px;
+	background: var(--ia-amber-soft);
+	color: #6e3a0a;
+	border: 1px solid var(--ia-amber);
+}
+
+/* ─── Status pill (kept; used by Settings header) ─────────────────────── */
+
+.envira-image-assistant-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+.envira-image-assistant-status-pill {
+	display: inline-block;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 500;
+	background: var(--ia-bg-soft);
+	color: var(--ia-ink);
+}
+.envira-image-assistant-status-pill[data-status="ok"] {
+	background: var(--ia-green-soft);
+	color: var(--ia-green-dark);
+}
+.envira-image-assistant-status-pill[data-status="degraded"],
+.envira-image-assistant-status-pill[data-status="unreachable"] {
+	background: var(--ia-amber-soft);
+	color: #6e3a0a;
+}
+.envira-image-assistant-status-pill[data-status="no-license"] {
+	background: var(--ia-red-soft);
+	color: #7a1e1e;
+}
+
+/* ─── Single-image modal redesign (picker / processing / results) ──────── */
+
+/* Icons (mask same as the sparkle so they inherit currentColor). */
+.envira-ia-check,
+.envira-ia-recycle {
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	vertical-align: -3px;
+	background: currentColor;
+}
+.envira-ia-check {
+	-webkit-mask:
+		url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 16.2l-3.5-3.5a1 1 0 00-1.4 1.4l4.2 4.2a1 1 0 001.4 0L20.9 7.7a1 1 0 10-1.4-1.4z'/></svg>")
+		center / contain no-repeat;
+	mask:
+		url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 16.2l-3.5-3.5a1 1 0 00-1.4 1.4l4.2 4.2a1 1 0 001.4 0L20.9 7.7a1 1 0 10-1.4-1.4z'/></svg>")
+		center / contain no-repeat;
+}
+.envira-ia-recycle {
+	width: 14px;
+	height: 14px;
+	-webkit-mask:
+		url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M17.65 6.35A8 8 0 1019.74 14h-2.08A6 6 0 1112 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4z'/></svg>")
+		center / contain no-repeat;
+	mask:
+		url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M17.65 6.35A8 8 0 1019.74 14h-2.08A6 6 0 1112 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4z'/></svg>")
+		center / contain no-repeat;
+}
+
+/* Button variants used by the results-state field cards + footers. */
+.envira-ia-btn--link {
+	background: transparent;
+	border-color: transparent;
+	color: var(--ia-green);
+	padding: 4px 8px;
+}
+.envira-ia-btn--link:hover {
+	background: transparent;
+	color: var(--ia-green-dark);
+	text-decoration: underline;
+}
+.envira-ia-btn--dark {
+	background: var(--ia-ink);
+	color: #fff;
+	border-color: var(--ia-ink);
+}
+.envira-ia-btn--dark:hover {
+	background: #000;
+	color: #fff;
+}
+
+/* Square attachment thumbnail shown in the picker + results states. */
+.envira-ia-thumb {
+	width: 96px;
+	height: 96px;
+	flex-shrink: 0;
+	object-fit: cover;
+	border-radius: var(--ia-radius-sm);
+	display: block;
+}
+
+/* Picker: thumbnail beside a 2-column field grid, on a soft panel. */
+.envira-ia-single-top {
+	display: flex;
+	align-items: flex-start;
+	gap: 20px;
+	background: var(--ia-bg-soft);
+	border-radius: var(--ia-radius-sm);
+	padding: 18px;
+}
+.envira-ia-field-picker {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px 24px;
+	flex: 1;
+}
+.envira-ia-field-checkbox {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 14px;
+	color: var(--ia-ink);
+	cursor: pointer;
+}
+/*
+ * Custom green checkbox. WP admin heavily restyles native checkboxes — it sets
+ * appearance:none and draws its own Dashicon SVG via input:checked::before — so
+ * fighting that on the same element is fragile. Instead we visually hide the
+ * native input (keeping it functional/focusable) and render an adjacent span we
+ * fully own, exactly like the toggle component above. The checkmark lives on
+ * the span's ::after, which WP never targets.
+ */
+.envira-ia .envira-ia-checkbox {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	padding: 0;
+	pointer-events: none;
+}
+.envira-ia-checkmark {
+	display: inline-block;
+	box-sizing: border-box;
+	width: 22px;
+	height: 22px;
+	flex-shrink: 0;
+	border: 1.5px solid var(--ia-line-strong);
+	border-radius: 6px;
+	background: #fff;
+	position: relative;
+}
+.envira-ia .envira-ia-checkbox:checked + .envira-ia-checkmark {
+	background: var(--ia-green);
+	border-color: var(--ia-green);
+}
+.envira-ia .envira-ia-checkbox:checked + .envira-ia-checkmark::after {
+	content: "";
+	position: absolute;
+	/* Center the rotated check: its long arm extends down-right, so nudge the
+	   Y origin up (-60%) for it to read as visually centered in the box. */
+	top: 50%;
+	left: 50%;
+	width: 5px;
+	height: 10px;
+	border: solid #fff;
+	border-width: 0 2.5px 2.5px 0;
+	transform: translate(-50%, -60%) rotate(45deg);
+}
+.envira-ia .envira-ia-checkbox:focus-visible + .envira-ia-checkmark {
+	outline: 2px solid var(--ia-green);
+	outline-offset: 2px;
+}
+
+/* Results: thumbnail beside the stacked field cards. */
+.envira-ia-results {
+	display: flex;
+	align-items: flex-start;
+	gap: 18px;
+}
+.envira-ia-results .envira-ia-thumb {
+	width: 130px;
+	height: 130px;
+	position: sticky;
+	top: 0;
+}
+.envira-ia-results .envira-ia-field-list {
+	flex: 1;
+	min-width: 0;
+}
+.envira-ia-field-list .envira-ia-field:last-child {
+	margin-bottom: 0;
+}
+
+/* Centered single-action footer (Generate / Accept All), per the design. */
+.envira-ia-modal-foot--center {
+	justify-content: center;
+}
+
+/* Per-field "Generating…" loading row (results state): small purple spinner
+   and a full purple border. */
+.envira-ia-field-content--generating {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--ia-ink-muted);
+	font-style: italic;
+	background: var(--ia-bg-soft);
+	border: 1.5px solid #8b5cf6;
+	border-radius: var(--ia-radius-sm);
+	padding: 8px 10px;
+}
+/* Small inline spinner. !important + min/float resets are required because in
+   Envira's Edit Metadata modal this <span> sits inside .attachment-details
+   .setting, whose WP rule (min-width:30%; min-height:22px; float:left; padding)
+   has higher specificity and would otherwise blow the spinner up to ~26px. */
+.envira-ia-spinner--inline {
+	width: 12px !important;
+	height: 12px !important;
+	min-width: 0 !important;
+	min-height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	float: none !important;
+	border-width: 2px;
+	border-top-color: #8b5cf6;
+	vertical-align: middle;
+}
+
+/* Inline Regenerate + Accept injected into Envira's Edit Metadata modal —
+   pinned to the top-right of the field row and vertically centered on the
+   field label. The fixed-height flex box matches WP's .setting .name first
+   line (padding 8px/2px around a ~16px label) so the controls sit level with
+   it regardless of the (taller) input/description below. */
+.envira-ia-has-actions {
+	position: relative;
+}
+.envira-ia-meta-actions {
+	position: absolute;
+	top: -4px;
+	right: 0;
+	height: 24px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.envira-ia-meta-actions .envira-ia-btn--small {
+	padding: 3px 12px;
+}
+
+/* Accepted field card. */
+.envira-ia-field--accepted {
+	border-color: var(--ia-green);
+	background: var(--ia-green-soft);
+}
+.envira-ia-field--accepted .envira-ia-btn--dark {
+	background: var(--ia-green);
+	border-color: var(--ia-green);
+	cursor: default;
+}
+
+/* ─── Bulk Image Assistant modal (picker / processing / completed) ─────── */
+
+.envira-ia-bulk-panel {
+	background: var(--ia-bg-soft);
+	border-radius: var(--ia-radius-sm);
+	padding: 18px;
+}
+.envira-ia-bulk-panel--complete {
+	background: var(--ia-green-soft);
+}
+.envira-ia-bulk-head {
+	margin-bottom: 14px;
+}
+.envira-ia-bulk-gallery-name {
+	font-weight: 700;
+	font-size: 15px;
+	color: var(--ia-ink);
+}
+.envira-ia-bulk-count {
+	font-size: 13px;
+	color: var(--ia-ink-muted);
+	margin-top: 2px;
+}
+.envira-ia-bulk-row {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+}
+
+/* Thumbnails: one representative image + a darkened "+N" tile. */
+.envira-ia-bulk-thumbs {
+	display: flex;
+	gap: 6px;
+	flex-shrink: 0;
+}
+.envira-ia-bulk-thumb {
+	width: 52px;
+	height: 52px;
+	border-radius: var(--ia-radius-sm);
+	object-fit: cover;
+	display: block;
+}
+.envira-ia-bulk-thumb-more {
+	position: relative;
+	background-color: #374151;
+	background-size: cover;
+	background-position: center;
+	color: #fff;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 600;
+	font-size: 13px;
+	overflow: hidden;
+}
+.envira-ia-bulk-thumb-more::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.5);
+}
+.envira-ia-bulk-thumb-more span {
+	position: relative;
+}
+
+/* Progress block (processing + completed). */
+.envira-ia-bulk-progress {
+	flex: 1;
+	min-width: 0;
+}
+.envira-ia-bulk-progress-title {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-weight: 600;
+	font-size: 14px;
+	color: var(--ia-ink);
+	margin: 0 0 8px;
+}
+.envira-ia-bulk-progress-meta {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	color: var(--ia-ink-muted);
+	margin: 10px 0 0;
+}
+.envira-ia-bulk-bg-note {
+	font-size: 13px;
+	font-style: italic;
+	color: var(--ia-ink-muted);
+	margin: 14px 0 0;
+}
+
+/* Cost notice (purple accent). */
+.envira-ia-cost-notice {
+	margin-top: 16px;
+	padding: 10px 14px;
+	border-left: 3px solid #8b5cf6;
+	background: #f3effe;
+	color: #6d28d9;
+	border-radius: 4px;
+	font-size: 13px;
+}
+
+/* Skip notice + Change Settings row. */
+.envira-ia-skip-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 10px;
+	padding: 10px 14px;
+	background: var(--ia-bg);
+	border: 1px solid var(--ia-line);
+	border-radius: var(--ia-radius-sm);
+	font-size: 13px;
+	color: var(--ia-ink-muted);
+}
+.envira-ia-change-settings {
+	font-weight: 700;
+	color: var(--ia-ink);
+	text-decoration: none;
+	white-space: nowrap;
+}
+.envira-ia-change-settings:hover {
+	color: var(--ia-green-dark);
+}
+
+/* Outline danger button (Cancel Processing). */
+.envira-ia-btn--danger-ghost {
+	background: transparent;
+	border-color: var(--ia-red);
+	color: var(--ia-red);
+}
+.envira-ia-btn--danger-ghost:hover {
+	background: var(--ia-red-soft);
+	color: var(--ia-red);
+}
+
+/* Green check badge (completed title) + info glyph. */
+.envira-ia-check-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: var(--ia-green);
+	color: #fff;
+	flex-shrink: 0;
+}
+.envira-ia-check-badge .envira-ia-check {
+	width: 11px;
+	height: 11px;
+	vertical-align: 0;
+}
+.envira-ia-info {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 15px;
+	height: 15px;
+	border-radius: 50%;
+	border: 1px solid var(--ia-ink-faint);
+	color: var(--ia-ink-faint);
+	font-size: 10px;
+	font-weight: 700;
+	font-style: italic;
+	cursor: help;
+}
+
+/* Master "Automatically generate on upload" gate: hide the section's field
+   toggles when the switch is off (defensive — survives any admin display reset). */
+.envira-image-assistant-auto-fields[hidden] {
+	display: none;
+}
+
+/* While auto-on-upload metadata generates, the per-image sparkle trigger shows
+   a spinner instead and is disabled. The trigger lives in the gallery <li>
+   (outside the .envira-ia token scope), so the base spinner's
+   `border: solid var(--ia-line)` resolves to an invalid (undefined-var)
+   shorthand → border-style:none → no ring. Set an explicit, token-free border
+   here so it actually draws — white, to read on the trigger's purple bg. */
+.envira-ia-trigger-spinner {
+	border: 2px solid rgba(255, 255, 255, 0.45);
+	border-top-color: #fff;
+	/* The trigger is a flex container; without this the spinner's width (main
+	   axis) shrinks while its height doesn't, rendering an oval. */
+	flex-shrink: 0;
+}
+.envira-ia-image-trigger:disabled {
+	cursor: default;
+}

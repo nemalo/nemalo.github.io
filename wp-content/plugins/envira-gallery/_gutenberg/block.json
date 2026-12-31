@@ -1,0 +1,104 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "envira/envira-gallery",
+	"title": "Envira Gallery",
+	"category": "common",
+	"description": "Select a gallery below to add it to your page.",
+	"keywords": ["Envira Gallery", "Photo", "Image"],
+	"textdomain": "envira-gallery",
+	"attributes": {
+		"galleryId": {
+			"type": "integer",
+			"default": null
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"columns": {
+			"type": "string",
+			"default": "2"
+		},
+		"layout": {
+			"type": "string",
+			"default": "automatic"
+		},
+		"crop_width": {
+			"type": "string",
+			"default": ""
+		},
+		"crop_height": {
+			"type": "string",
+			"default": ""
+		},
+		"row_height": {
+			"type": "string",
+			"default": "100"
+		},
+		"margins": {
+			"type": "string",
+			"default": "1"
+		},
+		"custom_margins": {
+			"type": "string",
+			"default": "1"
+		},
+		"lightbox_enabled": {
+			"type": "boolean",
+			"default": true
+		},
+		"lazyload_enabled": {
+			"type": "boolean",
+			"default": true
+		},
+		"titles_enabled": {
+			"type": "boolean",
+			"default": true
+		},
+		"captions_enabled": {
+			"type": "boolean",
+			"default": true
+		},
+		"isotope": {
+			"type": "boolean",
+			"default": false
+		},
+		"sort_order": {
+			"type": "string",
+			"default": ""
+		},
+		"lightbox_theme": {
+			"type": "string",
+			"default": "base_dark"
+		},
+		"editMode": {
+			"type": "boolean",
+			"default": false
+		},
+		"isLoading": {
+			"type": "boolean",
+			"default": false
+		},
+		"selectedImage": {
+			"type": "object",
+			"default": null
+		},
+		"images": {
+			"type": "array",
+			"default": []
+		},
+		"gallery_title": {
+			"type": "string",
+			"default": ""
+		},
+		"gallery_description": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"align": ["wide", "full"]
+	},
+	"editorStyle": "file:../assets/css/envira-gutenberg-editor.css"
+}
