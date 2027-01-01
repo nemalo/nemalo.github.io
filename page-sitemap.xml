@@ -76,25 +76,6 @@
 		</image:image>
 	</url>
 	<url>
-		<loc>/about/</loc>
-		<lastmod>2027-01-01T09:31:02+00:00</lastmod>
-		<image:image>
-			<image:loc>/wp-content/uploads/2027/01/matea_mirosevic_portfolio-featured-image-2.png</image:loc>
-		</image:image>
-		<image:image>
-			<image:loc>/wp-content/uploads/2026/12/matea_mirosevic_about-me_profile.webp</image:loc>
-		</image:image>
-		<image:image>
-			<image:loc>/wp-content/uploads/2026/12/matea_mirosevic_about-me_extra-2.webp</image:loc>
-		</image:image>
-		<image:image>
-			<image:loc>/wp-content/uploads/2026/12/matea_mirosevic_about-me_extra-1.webp</image:loc>
-		</image:image>
-		<image:image>
-			<image:loc>/wp-content/uploads/2026/12/matea_mirosevic_about-me_extra-3.webp</image:loc>
-		</image:image>
-	</url>
-	<url>
 		<loc>/collekt/</loc>
 		<lastmod>2027-01-01T09:31:48+00:00</lastmod>
 		<image:image>
@@ -587,6 +568,25 @@
 		</image:image>
 		<image:image>
 			<image:loc>/wp-content/uploads/2026/12/matea_mirosevic_kings-hot-stuff_photo_18.webp</image:loc>
+		</image:image>
+	</url>
+	<url>
+		<loc>/about/</loc>
+		<lastmod>2027-01-01T19:11:57+00:00</lastmod>
+		<image:image>
+			<image:loc>/wp-content/uploads/2027/01/matea_mirosevic_portfolio-featured-image-2.png</image:loc>
+		</image:image>
+		<image:image>
+			<image:loc>/wp-content/uploads/2026/12/matea_mirosevic_about-me_profile.webp</image:loc>
+		</image:image>
+		<image:image>
+			<image:loc>/wp-content/uploads/2026/12/matea_mirosevic_about-me_extra-2.webp</image:loc>
+		</image:image>
+		<image:image>
+			<image:loc>/wp-content/uploads/2026/12/matea_mirosevic_about-me_extra-1.webp</image:loc>
+		</image:image>
+		<image:image>
+			<image:loc>/wp-content/uploads/2026/12/matea_mirosevic_about-me_extra-3.webp</image:loc>
 		</image:image>
 	</url>
 </urlset>
