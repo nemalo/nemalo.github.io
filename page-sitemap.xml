@@ -123,13 +123,6 @@
 		</image:image>
 	</url>
 	<url>
-		<loc>/exhibitions/</loc>
-		<lastmod>2027-01-01T09:33:20+00:00</lastmod>
-		<image:image>
-			<image:loc>/wp-content/uploads/2027/01/matea_mirosevic_portfolio-featured-image-2.png</image:loc>
-		</image:image>
-	</url>
-	<url>
 		<loc>/floating/</loc>
 		<lastmod>2027-01-01T09:35:19+00:00</lastmod>
 		<image:image>
@@ -587,6 +580,13 @@
 		</image:image>
 		<image:image>
 			<image:loc>/wp-content/uploads/2026/12/matea_mirosevic_about-me_extra-3.webp</image:loc>
+		</image:image>
+	</url>
+	<url>
+		<loc>/exhibitions/</loc>
+		<lastmod>2027-01-02T15:56:27+00:00</lastmod>
+		<image:image>
+			<image:loc>/wp-content/uploads/2027/01/matea_mirosevic_portfolio-featured-image-2.png</image:loc>
 		</image:image>
 	</url>
 </urlset>
